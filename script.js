@@ -384,25 +384,40 @@ function createPostCardHtml(post, isRecap) {
         case 'conversation':
             extraClass += ' conversation-card';
             const lines = post.bodyRaw.split('\n').filter(line => line.trim());
-            const messagesHtml = lines.map((line, index) => {
-                const sep = line.indexOf(':');
-                if (sep === -1) return '';
 
+            // Parse "Speaker: text" lines, dropping anything that isn't one
+            const messages = lines.map(line => {
+                const sep = line.indexOf(':');
+                if (sep === -1) return null;
                 const speaker = line.substring(0, sep).trim();
                 const text = line.substring(sep + 1).trim();
+                return (speaker && text) ? { speaker, text } : null;
+            }).filter(Boolean);
 
-                if (!speaker || !text) return '';
+            // Text-thread behaviour: each speaker keeps a fixed side, a new speaker takes the
+            // side opposite the previous message, and consecutive messages from the same
+            // person are grouped under a single name.
+            const sideBySpeaker = {};
+            let prevSide = 'right';
+            const messagesHtml = messages.map((msg, i) => {
+                if (!sideBySpeaker[msg.speaker]) {
+                    sideBySpeaker[msg.speaker] = prevSide === 'left' ? 'right' : 'left';
+                }
+                const side = sideBySpeaker[msg.speaker];
+                prevSide = side;
 
-                const side = (index % 2 === 0) ? 'left' : 'right';
-                const portraitUrl = getPortraitUrl(speaker);
-                return `<div class="chat-bubble-row ${side}">
+                const continued = i > 0 && messages[i - 1].speaker === msg.speaker;
+                const hasNext = i < messages.length - 1 && messages[i + 1].speaker === msg.speaker;
+                const rowClass = `chat-bubble-row ${side}${continued ? ' continued' : ''}${hasNext ? ' has-next' : ''}`;
+                const nameHtml = continued ? '' : `
                             <span class="speaker-name">
-                                <img src="${portraitUrl}" alt="${escapeHtml(speaker)}" class="speaker-portrait">
-                                ${convertEmojis(escapeHtml(speaker))}
-                            </span>
-                            <div class="chat-bubble ${side}">${convertEmojis(escapeHtml(text))}</div>
+                                <img src="${getPortraitUrl(msg.speaker)}" alt="${escapeHtml(msg.speaker)}" class="speaker-portrait">
+                                ${convertEmojis(escapeHtml(msg.speaker))}
+                            </span>`;
+                return `<div class="${rowClass}">${nameHtml}
+                            <div class="chat-bubble ${side}">${convertEmojis(escapeHtml(msg.text))}</div>
                         </div>`;
-            }).filter(html => html).join('');
+            }).join('');
 
             contentHtml = `
                 <div class="card-padding">

@@ -667,6 +667,20 @@ body {
     border-bottom-right-radius: var(--md-sys-shape-corner-extra-small);
 }
 
+/* Successive messages from the same speaker stack like a text thread */
+.chat-bubble-row.continued {
+    margin-top: -12px; /* container gap 16px -> 4px */
+    animation: none;
+}
+
+.chat-bubble-row.has-next .chat-bubble.left {
+    border-bottom-left-radius: var(--md-sys-shape-corner-large);
+}
+
+.chat-bubble-row.has-next .chat-bubble.right {
+    border-bottom-right-radius: var(--md-sys-shape-corner-large);
+}
+
 /* Quote Styles - Material 3 Expressive */
 .quote-card {
     background: linear-gradient(135deg, var(--md-sys-color-tertiary-container) 0%, rgba(16, 87, 86, 0.6) 100%);
