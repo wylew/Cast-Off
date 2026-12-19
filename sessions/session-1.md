@@ -75,9 +75,9 @@ Jesus Christ!
 Type: conversation
 Date: Jan 04, 2025
 
-Quulaihr: How many breasts on the monsters?
-Phinneas: 3 heads, no breasts.
-Phinneas: A reverse Total Recall.
+Quulaihr : How many breasts on the monsters?
+Phinneas : 3 heads, no breasts.
+Phinneas : A reverse Total Recall.
 ---
 Type: text
 Title: Supplies and a Caravan

@@ -62,15 +62,22 @@ function parseMarkdownFile(mdContent) {
         const lines = chunk.split(/\r?\n/);
         const post = { type: 'text', content: '' };
         let isBody = false;
+        let hasMeta = false;
         let bodyLines = [];
 
         lines.forEach(line => {
             const trimmed = line.trim();
             if (!isBody) {
-                if (trimmed === '') return; // Skip empty lines in metadata block
+                if (trimmed === '') {
+                    // A blank line after the metadata ends it, so body lines that look
+                    // like "Speaker: text" (conversations) aren't swallowed as metadata.
+                    if (hasMeta) isBody = true;
+                    return; // Skip empty lines before/within the metadata block
+                }
 
                 const match = line.match(/^\s*([a-zA-Z0-9_-]+):\s*(.*)$/);
                 if (match) {
+                    hasMeta = true;
                     post[match[1].toLowerCase()] = match[2].trim();
                 } else {
                     isBody = true;
