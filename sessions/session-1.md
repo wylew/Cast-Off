@@ -217,7 +217,7 @@ Type: location
 Name: The Jail
 emoji: ⛓️
 Date: Jan 04, 2025
-characters: Mulduck, Quulaihr, Clovis, Luigi, Barry McNeil
+characters: Mulduck, Quulaihr, Clovis, Luigi, Barry
 
 **Barry** is in the jail with us, and we all agree to break out together.
 
@@ -233,7 +233,7 @@ Type: location
 Name: The Wedding Dowry
 emoji: ⚓
 Date: Jan 04, 2025
-characters: Mulduck, Quulaihr, Clovis, Luigi, Barry McNeil
+characters: Mulduck, Quulaihr, Clovis, Luigi, Barry
 
 **Barry** takes us to a secret ship dock where his crew and boat are waiting. We set out on the ship to seek the source of our bounties!
 ---
